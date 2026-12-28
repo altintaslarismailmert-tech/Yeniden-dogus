@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yeniden Doğuş</title>
+<style>
+:root{--red:#b51f2b;--ink:#20242a;--cream:#f6f2e9;--gold:#c6a15b}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+header{background:#171a20;color:white;padding:13px 5%;display:flex;align-items:center;justify-content:space-between;gap:14px;position:sticky;top:0;z-index:10;box-shadow:0 3px 16px #0003}
+.brand{font-family:Arial,sans-serif;font-weight:800;letter-spacing:1px;font-size:17px}
+.brand span{color:#e65b61}
+nav{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+nav a{font:600 12px Arial,sans-serif;text-decoration:none;color:white;border:1px solid #ffffff38;padding:8px 11px;border-radius:7px;transition:.2s}
+nav a:hover{background:var(--red);border-color:var(--red)}
+.hero{min-height:530px;display:grid;grid-template-columns:1.1fr .9fr;background:linear-gradient(115deg,#171a20 0%,#242a32 62%,#3a2526 100%);color:white;overflow:hidden}
+.hero-copy{padding:70px 8% 60px 10%;align-self:center}
+.kicker{font:700 12px Arial,sans-serif;color:#e8bd72;letter-spacing:3px;text-transform:uppercase}
+h1{font-size:clamp(42px,6vw,76px);line-height:1.02;margin:17px 0}
+.hero p{font:17px/1.7 Arial,sans-serif;color:#e1e1e1;max-width:620px}
+.hero .date{font:700 14px Arial,sans-serif;color:#f0c77f;letter-spacing:1px;margin-top:25px}
+.hero-photo{min-height:530px;position:relative;background:#343434}
+.hero-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 20%;filter:grayscale(100%);opacity:.9}
+.hero-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#242a32 0%,transparent 45%),linear-gradient(0deg,#171a2080,transparent 45%)}
+.hero-caption{position:absolute;z-index:2;bottom:25px;right:25px;font:12px Arial,sans-serif;color:#fff;letter-spacing:1px}
+.quick{max-width:1150px;margin:-28px auto 0;position:relative;z-index:3;padding:0 18px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.quick a{background:white;color:#20242a;text-decoration:none;text-align:center;padding:17px 9px;border-radius:10px;box-shadow:0 8px 24px #00000012;font:700 13px Arial,sans-serif;border-bottom:3px solid var(--red);transition:.2s}
+.quick a:hover{transform:translateY(-4px)}
+.quick small{display:block;color:#8a7a68;font:11px Arial,sans-serif;margin-top:5px}
+main{max-width:1120px;margin:auto;padding:65px 22px}
+section{scroll-margin-top:85px;margin-bottom:76px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;border-bottom:1px solid #d8cdbb;padding-bottom:14px;margin-bottom:25px}
+.eyebrow{font:700 11px Arial,sans-serif;color:var(--red);letter-spacing:2px;text-transform:uppercase}
+h2{font-size:clamp(28px,4vw,42px);margin:6px 0 0}
+.intro{font:16px/1.8 Arial,sans-serif;color:#555;max-width:800px}
+.timeline{position:relative;margin:30px 0 0 10px;padding-left:32px;border-left:3px solid #c9aa76}
+.event{position:relative;background:#fff;padding:20px 22px;margin:0 0 18px;border-radius:9px;box-shadow:0 5px 18px #00000009}
+.event:before{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:var(--red);left:-41px;top:25px;border:4px solid var(--cream)}
+.year{font:800 13px Arial,sans-serif;color:var(--red);letter-spacing:1px}
+.event h3{margin:7px 0;font-size:21px}
+.event p{font:14px/1.7 Arial,sans-serif;color:#555;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:white;border-radius:10px;overflow:hidden;box-shadow:0 6px 22px #0000000d}
+.card img{width:100%;height:220px;object-fit:cover;display:block;background:#ddd}
+.card-body{padding:18px}
+.card h3{margin:0 0 8px;font-size:20px}
+.card p{font:14px/1.65 Arial,sans-serif;color:#555;margin:0}
+.photo-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-auto-rows:220px;gap:12px}
+.photo-grid figure{margin:0;position:relative;overflow:hidden;border-radius:9px;background:#333}
+.photo-grid figure:first-child{grid-row:span 2}
+.photo-grid img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.photo-grid figure:hover img{transform:scale(1.05)}
+.photo-grid figcaption{position:absolute;bottom:0;left:0;right:0;padding:35px 15px 14px;color:white;font:700 13px Arial,sans-serif;background:linear-gradient(transparent,#000b)}
+.quote{background:#20242a;color:white;padding:35px;border-radius:12px;text-align:center}
+.quote blockquote{font-size:clamp(22px,3vw,32px);line-height:1.4;margin:0 auto 12px;max-width:800px}
+.quote cite{font:12px Arial,sans-serif;color:#e8bd72}
+.listen-btn{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:8px 13px;border:1px solid #b51f2b;border-radius:7px;background:#fff;color:#8f1721;font:600 12px Arial,sans-serif;cursor:pointer;transition:.2s}
+.listen-btn:hover{background:#b51f2b;color:#fff}
+.listen-btn:focus-visible{outline:3px solid #c6a15b;outline-offset:2px}
+.listen-btn.is-speaking{background:#20242a;color:#fff;border-color:#20242a}
+.hero .listen-btn,.quote .listen-btn{background:#2a3038;color:#fff;border-color:#e8bd72}
+.hero .listen-btn:hover,.quote .listen-btn:hover{background:#b51f2b;border-color:#b51f2b}
+.hero .listen-btn.is-speaking,.quote .listen-btn.is-speaking{background:#b51f2b;border-color:#fff}
+.tts-status{margin-top:8px;font:12px Arial,sans-serif;color:#7a6752}
+.hero .tts-status,.quote .tts-status{color:#e8bd72}
+footer{background:#171a20;color:#bbb;text-align:center;padding:28px 18px;font:12px/1.8 Arial,sans-serif}
+footer a{color:#e8bd72}
+@media(max-width:760px){header{align-items:flex-start;flex-direction:column}.brand{font-size:15px}nav{justify-content:flex-start}nav a{font-size:11px;padding:7px 9px}.hero{grid-template-columns:1fr}.hero-copy{padding:55px 8% 35px}.hero-photo{min-height:340px}.hero-photo:after{background:linear-gradient(0deg,#171a2070,transparent 45%)}.quick{grid-template-columns:repeat(2,1fr);margin-top:-18px}.quick a:last-child{grid-column:span 2}.grid{grid-template-columns:1fr}.card img{height:230px}.photo-grid{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.photo-grid figure:first-child{grid-row:span 2}main{padding-top:48px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">YENİDEN <span>•</span> DOĞUŞ</div>
+  <nav>
+    <a href="#anasayfa">Ana Sayfa</a><a href="#kronoloji">Kronoloji</a><a href="#kongreler">Kongreler</a><a href="#cepheler">Mücadele</a><a href="#galeri">Fotoğraf Galerisi</a>
+  </nav>
+</header>
+<div class="hero" id="anasayfa">
+  <div class="hero-copy" data-tts-block>
+    <div class="kicker">Bir milletin yeniden doğuşu</div>
+    <h1>Atatürk ve<br>Millî Mücadele</h1>
+    <p>Bağımsızlık yolunda atılan adımlar, milletin birlik ve kararlılığı, Cumhuriyet'e uzanan büyük tarihî yolculuk.</p>
+    <div class="date">1919 — 1923 · TARİHE YÖN VEREN YILLAR</div>
+  </div>
+  <div class="hero-photo">
+    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Mustafa_Kemal_Atat%C3%BCrk.png/500px-Mustafa_Kemal_Atat%C3%BCrk.png" alt="Mustafa Kemal Atatürk portresi">
+    <div class="hero-caption">MUSTAFA KEMAL ATATÜRK</div>
+  </div>
+</div>
+<div class="quick">
+  <a href="#kronoloji">◷ Kronoloji<small>1919–1923</small></a>
+  <a href="#kongreler">✦ Kongreler<small>Birlik ve karar</small></a>
+  <a href="#cepheler">⚑ Millî Mücadele<small>Bağımsızlık savaşı</small></a>
+  <a href="#cumhuriyet">★ Cumhuriyet<small>29 Ekim 1923</small></a>
+  <a href="#galeri">▧ Fotoğraf Galerisi<small>Tarihten kareler</small></a>
+</div>
+<main>
+<section id="kronoloji">
+  <div class="section-head"><div><div class="eyebrow">Zaman çizelgesi</div><h2>Millî Mücadele Kronolojisi</h2></div></div>
+  <p class="intro" data-tts-block>Millî Mücadele, işgallere karşı milletçe verilen bağımsızlık mücadelesidir. Aşağıdaki önemli tarihler, bu tarihî sürecin temel dönüm noktalarını gösterir.</p>
+  <div class="timeline">
+    <article class="event" data-tts-block><div class="year">19 MAYIS 1919</div><h3>Atatürk'ün Samsun'a çıkışı</h3><p>Mustafa Kemal Paşa'nın Samsun'a çıkışı, Millî Mücadele'nin başlangıcı kabul edilir.</p></article>
+    <article class="event" data-tts-block><div class="year">22 HAZİRAN 1919</div><h3>Amasya Genelgesi</h3><p>Milletin bağımsızlığını yine milletin azim ve kararının kurtaracağı duyuruldu.</p></article>
+    <article class="event" data-tts-block><div class="year">23 TEMMUZ – 7 AĞUSTOS 1919</div><h3>Erzurum Kongresi</h3><p>Vatanın bütünlüğü ve milletin bağımsızlığı temel ilke olarak benimsendi.</p></article>
+    <article class="event" data-tts-block><div class="year">4 – 11 EYLÜL 1919</div><h3>Sivas Kongresi</h3><p>Millî cemiyetler birleştirildi; mücadele ülke çapında ortak bir iradeye dönüştü.</p></article>
+    <article class="event" data-tts-block><div class="year">23 NİSAN 1920</div><h3>TBMM'nin açılması</h3><p>Türkiye Büyük Millet Meclisi Ankara'da açıldı ve millî egemenlik yolunda tarihî bir adım atıldı.</p></article>
+    <article class="event" data-tts-block><div class="year">23 AĞUSTOS – 13 EYLÜL 1921</div><h3>Sakarya Meydan Muharebesi</h3><p>Türk ordusunun savunma başarısı, savaşın seyrini değiştiren önemli bir dönüm noktası oldu.</p></article>
+    <article class="event" data-tts-block><div class="year">26 AĞUSTOS – 30 AĞUSTOS 1922</div><h3>Büyük Taarruz ve Başkomutanlık Meydan Muharebesi</h3><p>Başkomutan Mustafa Kemal Paşa'nın önderliğinde kesin sonuca ulaşılan büyük askerî harekât gerçekleştirildi.</p></article>
+    <article class="event" data-tts-block><div class="year">11 EKİM 1922</div><h3>Mudanya Ateşkes Antlaşması</h3><p>Silahlı çatışmaların sona ermesi ve barış sürecine geçiş için önemli bir adım atıldı.</p></article>
+    <article class="event" data-tts-block><div class="year">29 EKİM 1923</div><h3>Cumhuriyet'in ilanı</h3><p>Türkiye Cumhuriyeti ilan edildi ve Mustafa Kemal Atatürk ilk Cumhurbaşkanı seçildi.</p></article>
+  </div>
+</section>
+<section id="kongreler">
+  <div class="section-head"><div><div class="eyebrow">Ortak irade</div><h2>Kongreler ve Önemli Kararlar</h2></div></div>
+  <div class="grid">
+    <article class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/1/1f/T%C3%BCrk_Kurtulu%C5%9F_Sava%C5%9F%C4%B1_-_kolaj.jpg" alt="Sivas Kongresi ve Millî Mücadele döneminden tarihî fotoğraflar"><div class="card-body" data-tts-block><h3>Sivas Kongresi</h3><p>Millî Mücadele'nin ülke çapında tek merkezden yürütülmesi kararlaştırıldı. Temsil Heyeti'nin yetkileri genişletildi.</p></div></article>
+    <article class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Opening_of_the_Grand_National_Assembly%2C_23_April_1920.jpg" alt="Türkiye Büyük Millet Meclisinin açılışı, 23 Nisan 1920"><div class="card-body" data-tts-block><h3>Türkiye Büyük Millet Meclisi</h3><p>23 Nisan 1920'de açılan Meclis, millet iradesini temsil eden yeni yönetimin merkezi oldu.</p></div></article>
+    <article class="card"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Mustafa_Kemal_Atat%C3%BCrk.png/500px-Mustafa_Kemal_Atat%C3%BCrk.png" alt="Mustafa Kemal Atatürk portresi"><div class="card-body" data-tts-block><h3>Millî Egemenlik</h3><p>Milletin kendi geleceğine kendisinin karar vermesi ilkesi, yeni devletin temel dayanaklarından biri oldu.</p></div></article>
+  </div>
+</section>
+<section id="cepheler">
+  <div class="section-head"><div><div class="eyebrow">Bağımsızlık mücadelesi</div><h2>Millî Mücadele'nin Önemli Aşamaları</h2></div></div>
+  <div class="grid">
+    <article class="card"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/19_May_1919.jpg/960px-19_May_1919.jpg" alt="Samsun'da Bandırma Vapuru iskelesini temsil eden anıt düzenlemesi"><div class="card-body" data-tts-block><h3>Samsun'a Çıkış</h3><p>19 Mayıs 1919, bağımsızlık mücadelesinin örgütlenme sürecinde simgesel bir başlangıçtır. Görsel, Samsun'daki anıt düzenlemesini göstermektedir.</p></div></article>
+    <article class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/1/1f/T%C3%BCrk_Kurtulu%C5%9F_Sava%C5%9F%C4%B1_-_kolaj.jpg" alt="Kurtuluş Savaşı dönemine ait tarihî fotoğraflardan kolaj"><div class="card-body" data-tts-block><h3>Milletin Dayanışması</h3><p>Millî Mücadele, cephedeki askerlerin yanı sıra cephe gerisinde emek veren halkın dayanışmasıyla yürütüldü.</p></div></article>
+    <article class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Opening_of_the_Grand_National_Assembly%2C_23_April_1920.jpg" alt="TBMM açılış töreninden tarihî fotoğraf"><div class="card-body" data-tts-block><h3>Meclis ve Yönetim</h3><p>Meclisin açılmasıyla mücadele, milletin temsilcilerinin oluşturduğu kurumsal bir yapıyla sürdürüldü.</p></div></article>
+  </div>
+</section>
+<section id="cumhuriyet">
+  <div class="quote" data-tts-block><blockquote>“Egemenlik, kayıtsız şartsız milletindir.”</blockquote><cite>Mustafa Kemal Atatürk · Millî egemenlik ilkesi</cite></div>
+  <div style="margin-top:24px" data-tts-block><div class="eyebrow">Yeni bir dönem</div><h2>Cumhuriyet'in İlanı</h2><p class="intro">29 Ekim 1923'te Cumhuriyet ilan edildi. Böylece millî egemenlik ilkesi devlet yönetiminin biçimi hâline geldi. Mustafa Kemal Atatürk, Türkiye Cumhuriyeti'nin ilk Cumhurbaşkanı oldu.</p></div>
+</section>
+<section id="galeri">
+  <div class="section-head"><div><div class="eyebrow">Tarihten kareler</div><h2>Fotoğraf Galerisi</h2></div></div>
+  <p class="intro" data-tts-block>Atatürk ve Millî Mücadele dönemini anlatan fotoğraflar. Görsellerin kaynaklarına ulaşmak için fotoğraflara tıklayabilirsiniz.</p>
+  <div class="photo-grid">
+    <figure><a href="https://commons.wikimedia.org/wiki/File:Mustafa_Kemal_Atat%C3%BCrk.png" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Mustafa_Kemal_Atat%C3%BCrk.png/500px-Mustafa_Kemal_Atat%C3%BCrk.png" alt="Mustafa Kemal Atatürk portresi"></a><figcaption>Mustafa Kemal Atatürk</figcaption></figure>
+    <figure><a href="https://commons.wikimedia.org/wiki/File:Opening_of_the_Grand_National_Assembly,_23_April_1920.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Opening_of_the_Grand_National_Assembly%2C_23_April_1920.jpg" alt="TBMM açılışı"></a><figcaption>TBMM'nin açılışı · 1920</figcaption></figure>
+    <figure><a href="https://commons.wikimedia.org/wiki/File:T%C3%BCrk_Kurtulu%C5%9F_Sava%C5%9F%C4%B1_-_kolaj.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/1/1f/T%C3%BCrk_Kurtulu%C5%9F_Sava%C5%9F%C4%B1_-_kolaj.jpg" alt="Kurtuluş Savaşı fotoğraf kolajı"></a><figcaption>Kurtuluş Savaşı'ndan kareler</figcaption></figure>
+    <figure><a href="https://commons.wikimedia.org/wiki/File:19_May_1919.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/19_May_1919.jpg/960px-19_May_1919.jpg" alt="Samsun 19 Mayıs anıtı"></a><figcaption>19 Mayıs'ın hatırası</figcaption></figure>
+    <figure><a href="https://commons.wikimedia.org/wiki/File:Atat%C3%BCrk_Kemal.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Atat%C3%BCrk_Kemal.jpg?width=700" alt="Atatürk fotoğrafı"></a><figcaption>Atatürk'ten bir portre</figcaption></figure>
+  </div>
+</section>
+</main>
+<footer>
+  <strong>YENİDEN DOĞUŞ</strong><br>
+  Tarihî bilgilendirme ve eğitim amacıyla hazırlanmıştır. Fotoğraflar Wikimedia Commons üzerinden sunulmaktadır; kaynak ve lisans bilgileri için görsellere tıklayabilirsiniz.
+</footer>
+<script>
+(function(){
+  const MAX_VOLUME = 1.0;
+  let activeButton = null;
+  let activeStatus = null;
+  let keepAliveTimer = null;
+  let utteranceRef = null;
+  let fallbackAudio = null;
+  let audioCtx = null;
+  let gainNode = null;
+  let audioSource = null;
+
+  function setStatus(statusEl, msg){
+    if(statusEl) statusEl.textContent = msg || '';
+  }
+
+  function clearKeepAlive(){
+    if(keepAliveTimer){
+      clearInterval(keepAliveTimer);
+      keepAliveTimer = null;
+    }
+  }
+
+  function stopFallbackAudio(){
+    if(fallbackAudio){
+      try{
+        fallbackAudio.pause();
+        fallbackAudio.currentTime = 0;
+      } catch(e){}
+      fallbackAudio = null;
+    }
+  }
+
+  function stopReading(){
+    clearKeepAlive();
+    stopFallbackAudio();
+    if('speechSynthesis' in window){
+      try{
+        window.speechSynthesis.cancel();
+      } catch(e){}
+    }
+    utteranceRef = null;
+    if(activeButton){
+      activeButton.classList.remove('is-speaking');
+      activeButton.textContent = '🔊 Sesli oku (Maks)';
+    }
+    if(activeStatus){
+      activeStatus.textContent = '';
+    }
+    activeButton = null;
+    activeStatus = null;
+  }
+
+  function getTurkishVoice(){
+    if(!('speechSynthesis' in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    return voices.find(v => v.lang && v.lang.toLowerCase().startsWith('tr')) || null;
+  }
+
+  function getBlockText(block){
+    const clone = block.cloneNode(true);
+    clone.querySelectorAll('.listen-btn, .tts-status').forEach(el => el.remove());
+    return clone.innerText.replace(/\s+/g, ' ').trim();
+  }
+
+  function connectBoostedAudio(audioElement, boostGain){
+    try{
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if(!AudioContextClass) return;
+      if(!audioCtx){
+        audioCtx = new AudioContextClass();
+      }
+      if(audioCtx.state === 'suspended'){
+        audioCtx.resume().catch(function(){});
+      }
+      if(!audioSource){
+        audioSource = audioCtx.createMediaElementSource(audioElement);
+        gainNode = audioCtx.createGain();
+        audioSource.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+      }
+      if(gainNode){
+        gainNode.gain.value = boostGain;
+      }
+    } catch(e){}
+  }
+
+  function tryWebSpeech(text, button, status){
+    if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){
+      return false;
+    }
+
+    let started = false;
+    const utterance = new SpeechSynthesisUtterance(text);
+    utteranceRef = utterance;
+    utterance.lang = 'tr-TR';
+    utterance.volume = MAX_VOLUME;
+    utterance.rate = 1.0;
+
+    const trVoice = getTurkishVoice();
+    if(trVoice) utterance.voice = trVoice;
+
+    utterance.onstart = function(){
+      started = true;
+      setStatus(status, 'Maksimum ses seviyesinde okunuyor...');
+    };
+
+    utterance.onend = function(){
+      if(activeButton === button){
+        stopReading();
+      }
+    };
+
+    utterance.onerror = function(ev){
+      if(started || (ev && ev.error === 'interrupted') || (ev && ev.error === 'canceled')){
+        if(activeButton === button) stopReading();
+        return;
+      }
+      clearKeepAlive();
+      tryOnlineTtsFallback(text, button, status);
+    };
+
+    try{
+      window.speechSynthesis.resume();
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+
+      keepAliveTimer = setInterval(function(){
+        if(!window.speechSynthesis.speaking){
+          return;
+        }
+        if(window.speechSynthesis.paused){
+          window.speechSynthesis.resume();
+        }
+      }, 4000);
+
+      setTimeout(function(){
+        if(activeButton === button && !started && !window.speechSynthesis.speaking){
+          clearKeepAlive();
+          tryOnlineTtsFallback(text, button, status);
+        }
+      }, 900);
+
+      return true;
+    } catch(e){
+      return false;
+    }
+  }
+
+  function tryOnlineTtsFallback(text, button, status){
+    if(!navigator.onLine){
+      stopReading();
+      setStatus(status, 'Cihazda Türkçe ses bulunamadı ve internet bağlantısı yok.');
+      return;
+    }
+
+    stopFallbackAudio();
+    setStatus(status, 'Maksimum sesle hazırlanıyor...');
+
+    const shortText = text.slice(0, 200);
+    const url = 'https://translate.google.com/translate_tts?ie=UTF-8&tl=tr&client=tw-ob&q=' + encodeURIComponent(shortText);
+    const audio = new Audio(url);
+    audio.volume = MAX_VOLUME;
+    fallbackAudio = audio;
+    connectBoostedAudio(audio, 2.0);
+
+    audio.onplaying = function(){
+      if(activeButton === button){
+        setStatus(status, 'Maksimum ses seviyesinde okunuyor...');
+      }
+    };
+
+    audio.onended = function(){
+      if(activeButton === button){
+        stopReading();
+      }
+    };
+
+    audio.onerror = function(){
+      if(activeButton === button){
+        stopReading();
+        setStatus(status, 'Ses çalınamadı. Cihaz sesini, tarayıcı izinlerini veya Türkçe ses ayarını kontrol edin.');
+      }
+    };
+
+    audio.play().catch(function(){
+      if(activeButton === button){
+        stopReading();
+        setStatus(status, 'Tarayıcı ses oynatmayı engelledi veya ses servisine ulaşılamadı.');
+      }
+    });
+  }
+
+  document.querySelectorAll('[data-tts-block]').forEach(function(block){
+    const text = getBlockText(block);
+    if(!text) return;
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'listen-btn';
+    button.textContent = '🔊 Sesli oku (Maks)';
+    button.setAttribute('aria-label', 'Bu yazıyı maksimum sesle sesli oku');
+
+    const status = document.createElement('div');
+    status.className = 'tts-status';
+    status.setAttribute('aria-live', 'polite');
+
+    button.addEventListener('click', function(){
+      if(activeButton === button){
+        stopReading();
+        return;
+      }
+
+      stopReading();
+      activeButton = button;
+      activeStatus = status;
+      button.classList.add('is-speaking');
+      button.textContent = '⏹ Durdur';
+      setStatus(status, 'Başlatılıyor...');
+
+      const ok = tryWebSpeech(text, button, status);
+      if(!ok){
+        tryOnlineTtsFallback(text, button, status);
+      }
+    });
+
+    block.appendChild(button);
+    block.appendChild(status);
+  });
+
+  if('speechSynthesis' in window && typeof window.speechSynthesis.onvoiceschanged !== 'undefined'){
+    window.speechSynthesis.onvoiceschanged = function(){
+      getTurkishVoice();
+    };
+  }
+})();
+</script>
+</body>
+</html>
